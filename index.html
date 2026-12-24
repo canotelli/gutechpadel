@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>GUtech Padel</title>
+<meta name="description" content="Padel-Liste mit Siegen und gewonnenen Sätzen.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Padel">
+<style>
+@font-face{font-family:Barlow;font-weight:300;font-display:swap;src:url(fonts/barlow-300.woff2)}
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(fonts/barlow-400.woff2)}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(fonts/barlow-600.woff2)}
+@font-face{font-family:Barlow;font-weight:700;font-display:swap;src:url(fonts/barlow-700.woff2)}
+:root{color-scheme:light dark;--main:#035faa;--on:#fff;--acc:#dbe64c;--onacc:#14181c;--bg:light-dark(#fff,#111417);--ink:light-dark(#14181c,#f1f3f4);--dim:light-dark(#585f66,#a9b0b6);--line:light-dark(#d5d8da,#353b40);--soft:light-dark(#eff0f1,#1c2125)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+.in{max-width:1160px;margin:auto;padding-inline:16px}
+h1,h2,p{margin:0}h1{font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:700}
+h2{font-size:clamp(27px,3.4vw,36px);line-height:1.05;font-weight:700}h1 span,h2 span{display:block;font-weight:300}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:4px;padding:8px 18px;font-weight:600;cursor:pointer;background:var(--soft)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
+input[type=text]{min-height:44px;font-size:17px;padding:8px 12px;border:1px solid var(--dim);border-radius:4px;background:var(--bg);width:100%}
+footer{border-top:1px solid var(--line);padding-block:22px 40px}footer label{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:4px;background:var(--soft);font-weight:600;cursor:pointer}footer label:focus-within{outline:3px solid var(--acc)}footer input{position:absolute;opacity:0;width:1px;height:1px}
+input[type=password]{min-height:44px;font-size:17px;padding:8px 12px;border:1px solid var(--dim);border-radius:4px;background:var(--bg);width:100%}
+.go{background:var(--acc);color:var(--onacc)}.quiet{background:none;text-decoration:underline;text-underline-offset:3px;padding-inline:8px;font-weight:400}
+.dim{color:var(--dim)}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}[hidden]{display:none!important}
+section{padding-block:clamp(30px,4.5vw,56px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#top{position:relative;background:var(--main);color:var(--on);overflow:hidden;padding-block:20px 36px}
+#top>svg{position:absolute;inset:0;width:100%;height:100%;opacity:.16}
+#top .in{position:relative}
+#bar{background:#fff;padding-block:14px}#bar .in{display:flex;justify-content:space-between;align-items:center;gap:16px}
+#logo{display:block;width:clamp(190px,26vw,290px);height:auto}#lang{background:#e9edf1;color:#14181c;flex:none}
+h1{margin-bottom:22px}
+#court{position:relative;display:grid;grid-template-columns:1fr 1fr;border:4px solid var(--on);background:color-mix(in srgb,var(--main) 72%,#000);color:#fff;max-width:940px;margin:auto;box-shadow:0 14px 0 rgb(0 0 0/.18)}
+#court::before{content:"";position:absolute;inset:0 15%;border-inline:3px solid #fff;background:linear-gradient(#fff,#fff) center/100% 3px no-repeat;opacity:.75}
+#court::after{content:"";position:absolute;inset:-14px auto;left:calc(50% - 3px);width:6px;background:#fff}
+.side{position:relative;z-index:1;display:grid;gap:14px;padding:clamp(18px,3.6vw,38px) clamp(12px,5vw,60px)}
+.slot{min-height:58px;background:#fff;color:#14181c;font-size:18px;padding:8px 10px;overflow-wrap:anywhere;line-height:1.2}
+.slot.empty{background:color-mix(in srgb,var(--main) 60%,#000);color:#fff;border:2px dashed #fff}
+.lab{text-align:center;font-weight:600;margin-bottom:-6px;background:color-mix(in srgb,var(--main) 72%,#000)}
+.step{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.step button{background:#fff;color:#14181c;font-size:26px;font-weight:700;min-height:56px;padding:0}
+.step button[aria-pressed=true]{background:var(--acc);color:var(--onacc);box-shadow:inset 0 0 0 3px #14181c}
+.step button:disabled{background:#8b949c;color:#4f575e;opacity:1}
+@media(max-width:560px){.step{grid-template-columns:1fr 1fr}}
+.act{justify-content:center;margin-top:34px}.act .quiet{color:var(--on)}
+#local{text-align:center;font-size:15px}#msg{min-height:26px;text-align:center;margin-top:12px;font-weight:600}
+</style>
+<header id="bar"><div class="in"><svg id="logo" role="img" aria-label="GUtech Padel" viewBox="40 46 2098 622"><path fill-rule="nonzero" fill="#035faa" d="M 308 275.6 C 284.1 276.8 261.8 283.6 241.1 295.1 C 180.8 329 155.1 395.6 171.6 462.3 C 175.6 478.1 182.3 492 191.6 505.3 C 222.3 550.1 277.8 568.5 330.8 560.1 L 357.8 554.1 L 357.8 463 L 264.6 462.8 L 264.5 374.3 L 480.6 374.3 L 480.6 625.3 C 455 634.6 429.6 641.3 403.1 647.3 C 355.6 658.1 308 661.6 259.3 657.5 C 225.5 654 192.6 645.8 162.1 630.8 C 108.6 604.5 69.8 557.8 52 501.1 C 44.3 476.6 41.5 451.8 41.8 426 C 42.1 400.1 49 366.1 61.1 338.3 C 76.1 304.3 96.6 274.8 123.8 249.8 C 139.8 235.1 156.8 222.5 176 212.1 C 208.8 194.3 252.8 183.1 290.1 183.1 L 608.3 182.6 L 608.3 457.8 C 608.3 473.3 609.3 487.3 612.8 502.1 C 620.8 535.6 642.6 557.5 678 556.1 C 692.1 555.6 704.6 550.6 715.1 540.8 C 734.8 522.6 741.5 492.3 741.8 464.8 L 741.8 182.8 L 861.1 182.8 L 861.1 470.8 C 857 539 826.8 603.6 766.3 637.3 C 740.5 651.6 713 659.3 683.6 660.5 L 659.8 660.1 C 578.6 656.1 519 600.6 500.8 522.1 C 496.8 504.8 494.3 488 494.3 469.8 L 494.3 275 C 494.1 275 355.1 275.3 355.1 275.3 Z M 308 275.6 "/>
+<path fill-rule="nonzero" fill="#6d9ad3" d="M 1639.1 557.5 C 1657.5 572.1 1679.8 578.3 1703 579.5 C 1733.3 581 1763.1 574.8 1789.6 559.3 L 1790.8 409.8 C 1745.8 383 1684.8 378.1 1642.3 411.1 L 1633.5 419.3 C 1614.3 439.3 1606.6 465.3 1607.3 492.3 C 1608.1 518.1 1618.5 540.8 1639.1 557.5 M 1409.3 442.3 C 1408.5 420.8 1397.8 404.3 1381.5 393.3 C 1371.3 386.5 1359.3 384.6 1347 383.8 C 1326.3 382.8 1307.5 389.1 1292 403.3 C 1276.5 417.3 1280.1 414.8 1277.1 422.1 L 1269.1 442.1 Z M 1495.8 511.8 L 1268.8 511.8 C 1270.6 550.8 1306 573 1342.6 577.6 C 1368.6 580.1 1393.8 578.1 1419.3 572.5 C 1440.8 567.3 1460.8 560.5 1481.3 551.5 L 1495.1 628.1 C 1454.8 648.5 1411.8 659.8 1366.6 662.3 L 1318.1 662.3 C 1303.6 662.5 1289.8 659.6 1275.8 656 C 1219.6 641.8 1174.6 604.3 1158.1 547.6 C 1142.3 492.8 1152.8 432.6 1186.3 386.3 C 1219.6 340.1 1245.6 328.6 1286.1 318.1 C 1326.5 307.6 1351.6 308.6 1384.5 314.3 C 1429.8 322.1 1468.8 347 1489.8 388.1 C 1496.6 402 1500.6 416.1 1504.1 432.1 C 1513 407 1526 385.6 1544 366.8 C 1586.8 322 1648 308.1 1709 310.8 C 1739 312.1 1767.1 319 1795.1 331.1 L 1796 267 L 1796.3 180.8 L 1850.3 180.8 C 1850.3 180.6 1887.8 180.6 1887.8 180.6 L 1912.1 180.6 C 1912.1 180.6 1912.1 351.8 1912.1 351.8 C 1912.1 352.5 1912.1 354.3 1912.5 354.1 L 1914.8 352.8 C 1940.6 324.8 1976.8 310 2014.8 311.8 L 2029.3 312.6 C 2053.5 315.8 2075.6 324.6 2094.1 341 C 2120.6 364.8 2133.6 400.1 2133.6 436.1 L 2133.6 656.8 C 2133.8 658.6 2133.3 660.1 2132.1 660.1 L 2018.1 660.1 C 2018.1 660 2018.6 579.8 2018.6 579.8 L 2018.8 450.3 C 2017.1 432.8 2011.6 416.8 1997.6 406.1 C 1980.8 393.3 1957.8 393.1 1939.3 403.3 C 1917.8 415.1 1903.8 443.1 1903.8 468.1 L 1903.3 659 L 1789.8 658.8 L 1789.6 638.1 L 1777.6 643.5 L 1765.6 648.6 C 1734 661.8 1690.6 665.5 1656 663.1 C 1619.6 660.8 1584.5 649.6 1555.6 627.3 C 1519.3 599.3 1499 558.1 1495.8 511.8 "/>
+<path fill-rule="nonzero" fill="#6d9ad3" d="M 1060.1 457.1 L 1099.8 398.8 L 1002.1 398.8 L 1038.1 451.8 C 1040.6 455.6 1043.8 458.8 1047.1 459.6 C 1050.5 460.5 1057.6 460.6 1060.1 457.1 M 1071.8 328.6 C 1066.8 330.3 1065.3 336.3 1067.5 340.8 C 1069.1 344.5 1073.8 346.3 1078.8 344.5 C 1083.8 342.6 1084.6 337.8 1083 333.5 C 1081.3 329.1 1077.1 326.6 1071.8 328.6 M 1037.1 328.6 C 1032.1 331.1 1031.6 336.6 1033.3 340.3 C 1035 343.8 1040.5 346.5 1044.8 344.3 C 1049.3 342.1 1050.6 336.8 1049.1 333.3 C 1047.6 329.6 1042 326.3 1037.1 328.6 M 1014.1 341.6 C 1017.1 336.8 1015.5 330.5 1010.6 328.5 C 1005.8 326.5 1001 328.6 999.1 333.3 C 997.1 337.8 998.8 341.8 1003.1 344.3 C 1007.3 347 1011.3 346 1014.1 341.6 M 1071.8 296.6 C 1066.6 298.5 1065.6 304.1 1067.6 308.6 C 1069.8 313.1 1073.8 314.3 1078.8 312.3 C 1083.8 310.3 1084.6 305.8 1083 301.5 C 1081.3 297.1 1077.1 294.8 1071.8 296.6 M 1036.8 296.6 C 1032 298.6 1031.6 304.8 1033.3 308.3 C 1035 311.8 1040.6 314.5 1044.8 312.3 C 1049.1 310.1 1050.6 304.8 1049.1 301.3 C 1047.5 297.6 1042.3 294.5 1036.8 296.6 M 1004 296.5 C 998.6 298.5 997.3 304.1 999.1 308.3 C 1001 312.3 1006 314.3 1009.6 313.1 C 1013.3 311.8 1016.6 306 1015.3 301.8 C 1013.8 297.8 1009.1 294.5 1004 296.5 M 975.3 313.3 C 980.6 311.3 982 307.5 981.6 303.6 C 981.1 299.6 978.1 296.3 974.3 296 C 970.6 295.6 966.6 297.1 965.3 301.1 C 964 305.1 965 308.6 967.1 311 C 969.3 313.3 972.8 314.1 975.3 313.3 M 1037.3 264.6 C 1032.5 266.6 1031.3 272.5 1033.3 276.3 C 1035.6 280.8 1041 282 1044.6 280.1 C 1049.1 277.8 1050.8 272.8 1049.1 269 C 1047.5 265.1 1042 262.6 1037.3 264.6 M 1003.1 264.8 C 998.3 267.1 997.3 273.3 1000 277.3 C 1002.6 281.5 1007.6 282.3 1011.3 280 C 1015.1 277.6 1016.8 272.6 1014.8 268.3 C 1013 264.1 1007.8 262.3 1003.1 264.8 M 969.1 264.8 C 964.1 267.3 963.8 272.8 965.5 276.1 C 967.8 281.1 973.3 282 977 280.1 C 980.6 278.3 982.6 272.6 981.3 268.8 C 979.6 263.8 974 262.5 969.1 264.8 M 945.6 278.1 C 949.3 274 949.1 268.3 945 265.5 C 940.8 262.6 936.3 263.1 933.1 266.3 C 929.8 269.6 930.1 275.3 933.8 278.6 C 937 281.3 942.1 282.3 945.6 278.1 M 1004 232.5 C 998.8 234.3 997.5 240 999 243.6 C 1000.5 247.1 1005.6 250.3 1010.3 248.8 C 1014.5 247.3 1016.5 242.1 1015.3 238.1 C 1014.1 234.3 1009.3 230.6 1004 232.5 M 965.8 245.1 C 968.6 249.8 974.6 250.1 978.5 247.1 C 982.3 244 983 239.3 979.8 234.8 C 976.8 230.3 971.1 230.8 968 233.5 C 964.8 236.1 963.6 241.3 965.8 245.1 M 943.8 248.1 C 949.1 245.5 949.3 239.1 946.3 235.1 C 943.3 231 937.1 230.3 933.6 234.3 C 930.1 238.3 930.8 242.6 933 245.6 C 935.1 248.5 939.6 250.3 943.8 248.1 M 1085 485.5 L 1078.6 500 L 1024.3 500 C 1021.8 493.6 1019.6 488.5 1016.1 482.8 C 988.6 438.6 959.8 396.1 927.8 355.3 L 901.8 322.3 C 896.1 315.3 892.1 306.8 889.3 298.8 C 886 288.6 888.1 280.3 893.6 271.6 C 905.1 253.3 919.5 236.1 939.3 226.6 C 961.8 215.8 989.8 214.6 1012.3 223.6 C 1051.6 239.5 1072 267 1095.5 299.5 L 1112.3 322.6 C 1121.3 335.1 1133.1 344.8 1147 352 L 1169.1 359.6 L 1125.3 422.3 Z M 1085 485.5 "/>
+<path fill-rule="nonzero" fill="#dbe64c" d="M 1184.8 336.6 C 1164.3 340.8 1141.1 324.1 1129.8 308.1 L 1113.1 284.8 L 1085 249 C 1071.1 233.3 1055.1 220.3 1037.1 210 C 993.8 185.3 941.5 190.3 904.3 223.5 L 883.6 245.8 C 882.1 236.3 881.6 227.5 882.3 218.1 C 885.8 167.1 910.1 117.6 950.8 86.1 L 959.3 97.5 C 979.8 124.8 1012.5 143.8 1046.8 145.6 L 1104 145.1 C 1118.6 145 1132.8 144.8 1147.3 147.8 C 1171.1 152.8 1202.1 166.6 1217.5 185.5 C 1232.8 204.3 1224.8 198.1 1225.3 205.6 C 1228.6 253.1 1213.8 299.3 1184.8 336.6 "/>
+<path fill-rule="nonzero" fill="#6d9ad3" d="M 1078.6 658.8 L 1061.8 659.3 L 1023.8 659.1 L 1024 510.3 L 1067 510.1 L 1078.6 511.1 Z M 1078.6 658.8 "/>
+<path fill-rule="nonzero" fill="#dbe64c" d="M 1210.6 149.8 L 1192.8 140 C 1167.3 125.8 1139.3 121.5 1110 121.8 L 1051 122.8 C 1027 121.8 1005.5 111.8 988.3 95.5 L 969.3 73 C 1049.3 27.1 1152.3 49.6 1200.8 128 L 1211.3 148.8 L 1211.6 149.8 L 1211.6 151.1 Z M 1210.6 149.8 "/>
+</svg><button id="lang"></button></div></header>
+<div id="top">
+<svg aria-hidden="true"><defs><pattern id="star" width="84" height="84" patternUnits="userSpaceOnUse"><g fill="none" stroke="#fff" stroke-width="2.5"><path d="M20 20h44v44H20z"/><path d="M42 10.900l31.100 31.100-31.100 31.100-31.100-31.100z"/><path d="M42 0v10.900M42 73.100V84M0 42h10.900M73.100 42H84M0 0l20 20M84 0L64 20M0 84l20-20M84 84L64 64"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#star)"/></svg>
+<div class="in">
+<h1><span data-t="ever"></span>Padel</h1>
+<div id="court">
+<div class="side"><button class="slot" data-s="0"></button><button class="slot" data-s="1"></button><div class="lab" data-t="sets"></div><div class="step" id="sa"><button data-k="a" data-v="0">0</button><button data-k="a" data-v="1">1</button><button data-k="a" data-v="2">2</button><button data-k="a" data-v="3">3</button></div></div>
+<div class="side"><button class="slot" data-s="2"></button><button class="slot" data-s="3"></button><div class="lab" data-t="sets"></div><div class="step" id="sb"><button data-k="b" data-v="0">0</button><button data-k="b" data-v="1">1</button><button data-k="b" data-v="2">2</button><button data-k="b" data-v="3">3</button></div></div>
+</div>
+<div class="row act"><button id="save" class="go"></button><button id="cancel" class="quiet"></button></div>
+<p id="msg" role="status"></p><p id="local" data-t="local" hidden></p>
+</div></div>
+
+<style>
+ul{list-style:none;margin:0;padding:0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:44px clamp(28px,5vw,64px)}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-variant-numeric:tabular-nums}
+th{font-weight:400;color:var(--dim);font-size:15px;text-align:right;padding:6px 4px;border-bottom:2px solid var(--ink)}
+td{text-align:right;white-space:nowrap;padding:10px 4px;border-bottom:1px solid var(--line)}
+th:nth-child(2),td:nth-child(2){text-align:left;white-space:normal;width:60%;overflow-wrap:anywhere}th:first-child,td:first-child{text-align:left;width:2em}
+td.k{font-weight:700;font-size:23px;line-height:1.1}th button{background:none;padding:4px 0;min-height:44px;font-weight:400;font-size:15px;color:var(--dim);text-align:right;line-height:1.15}th:first-child button,th:nth-child(2) button{text-align:left}th[aria-sort] button{color:var(--ink);font-weight:700}
+th i{font-style:normal;font-size:.75em;margin-right:4px}th:nth-child(n+3),td:nth-child(n+3){padding-left:14px}#cmsg{overflow-wrap:anywhere}
+tr.one td{background:var(--acc);color:var(--onacc);border:0;font-weight:700}tr.one td:first-child{padding-left:10px}tr.one td:last-child{padding-right:10px}tr.one td.k{font-size:36px}
+.crown{width:24px;height:20px;margin-left:8px;vertical-align:-2px}
+@media(max-width:420px){table{font-size:16px}th button{font-size:13px}th i{display:block;margin:0;line-height:1}th:nth-child(n+3),td:nth-child(n+3){padding-inline:5px 2px}}
+.note{margin-top:14px;font-size:15px;max-width:62ch}
+</style>
+<main>
+<section><div class="in two">
+<div><h2><span data-t="most"></span><b data-t="wins"></b></h2><table id="tw"></table></div>
+<div><h2><span data-t="most"></span><b data-t="sets"></b></h2><table id="ts"></table></div>
+</div></section>
+
+<style>
+.grey{background:var(--soft)}.grey button:not(.go,.quiet){background:var(--bg)}.grey .quiet{background:none}
+#hist li,#people li{border-top:1px solid var(--line);padding-block:12px}
+#hist li{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:2px 14px;align-items:center}
+#hist .r{text-align:right}#hist .w{font-weight:700}#hist .res{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}
+#hist .meta{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-size:15px}
+#people{columns:2 320px;column-gap:48px}#people li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 12px;break-inside:avoid;padding-block:5px}
+#people li>span{overflow-wrap:anywhere}#people li>.row{gap:2px}#people form,.add{display:flex;gap:8px;width:100%}.add{max-width:460px;margin-block:18px}
+.add button,#people form button{flex:none}ul:empty{display:none}h2+ul{margin-top:18px}
+</style>
+<section class="grey"><div class="in"><h2><span data-t="all"></span><b data-t="games"></b></h2><ul id="hist"></ul><p id="nohist" class="note dim" data-t="nogames"></p><button id="more" data-t="more" hidden></button></div></section>
+<section><div class="in"><h2><span data-t="all"></span><b data-t="players"></b></h2>
+<form class="add" id="addf"><input type="text" id="addn" maxlength="40" autocomplete="off"><button class="go" data-t="add"></button></form>
+<ul id="people"></ul></div></section>
+</main>
+
+<style>
+#inst details{border-top:1px solid var(--line)}#inst details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;min-height:56px;padding-block:14px;font-weight:700;font-size:19px}
+#inst ol{margin:0;padding:0 0 20px 26px;max-width:64ch}#inst li{padding-block:4px}#inst h2{margin-bottom:18px}#copy,#install{margin-top:18px}
+dialog{border:0;border-radius:6px;padding:22px;width:min(480px,calc(100vw - 24px));max-height:86dvh;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgb(0 0 0/.6)}dialog h2{font-size:26px}
+#names{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:16px}#names button{width:100%;min-height:52px;overflow-wrap:anywhere;line-height:1.2}
+</style>
+<section id="inst" class="grey"><div class="in"><h2><span data-t="inst1"></span><b data-t="inst2"></b></h2>
+<details name="os" id="dios"><summary>iPhone &amp; iPad</summary><ol id="ios"></ol></details>
+<details name="os" id="dand"><summary>Android</summary><ol id="andr"></ol></details>
+<button id="install" class="go" data-t="install" hidden></button> <button id="copy" data-t="copy"></button> <span id="cmsg" role="status"></span></div></section>
+
+<footer><div class="in row"><button id="exp" data-t="exp"></button><label><input type="file" id="imp" accept=".json,application/json"><span data-t="imp"></span></label><button id="out" class="quiet" data-t="out" hidden></button><span id="bmsg" role="status"></span></div></footer>
+
+<dialog id="login" aria-labelledby="lt"><h2 id="lt" data-t="lt"></h2><p class="note dim" data-t="lp"></p>
+<form class="add" id="loginf"><input type="password" id="pw" autocomplete="current-password" required><button class="go" data-t="lgo"></button></form><p id="lmsg" role="status"></p></dialog>
+
+<dialog id="pick" aria-labelledby="pt"><h2 id="pt"></h2><ul id="names"></ul><p id="nonames" class="note dim" data-t="nonames"></p>
+<form class="add" id="pickf"><input type="text" id="pickn" maxlength="40" autocomplete="off"><button class="go" data-t="add"></button></form>
+<p id="pmsg" role="status"></p><div class="row"><button id="clear" data-t="clear"></button><button id="close" data-t="close"></button></div></dialog>
+
+<script type="module">
+import {openStore} from "./store.js";
+{
+const L={de:{local:"Testmodus: Die Daten liegen nur auf diesem Gerät.",lt:"Anmelden",lp:"Die Liste ist nur für das Team. Bitte gib das Team-Passwort ein.",lgo:"Anmelden",pw:"Team-Passwort",lbad:"Das Passwort stimmt nicht.",lmany:"Zu viele Versuche. Bitte warte kurz.",lerr:"Anmelden ging nicht. Bitte prüfe die Verbindung.",queued:"Keine Verbindung. Der Eintrag wird übertragen, sobald du wieder online bist.",install:"App installieren",exp:"Daten sichern",imp:"Sicherung einspielen",out:"Abmelden",impok:"Sicherung eingespielt.",impbad:"Diese Datei ist keine Padel-Sicherung.",nogames:"Noch kein Ergebnis eingetragen. Oben auf dem Platz vier Namen auswählen und loslegen.",more:"Alle Spiele zeigen",add:"Anlegen",nonames:"Noch niemand angelegt. Trag den ersten Namen ein.",clear:"Platz leeren",close:"Schließen",
+upd:"Änderung speichern",cancel:"Abbrechen",choose:"Spieler:in wählen",left:"Links",right:"Rechts",name:"Name",name1:"Name",del:"Löschen",sure:"Wirklich löschen?",edit:"Ändern",ren:"Umbenennen",hide:"Ausblenden",show:"Einblenden",ok:"Speichern",empty:"Hier erscheinen alle angelegten Namen.",
+need4:"Bitte erst alle vier Plätze besetzen.",saved:"Ergebnis gespeichert.",dup:"Diesen Namen gibt es schon.",ro:"Speichern wurde abgelehnt. Bitte ab- und wieder anmelden.",err:"Speichern ging nicht. Bitte noch einmal versuchen.",full:"Das Tageskontingent ist aufgebraucht. Bitte morgen noch einmal versuchen.",load:"Daten werden geladen …",slow:"Die Daten sind gerade nicht erreichbar.",nodb:"Bitte zuerst anmelden.",gone:"Gelöscht",ever:"Ewige Liste",most:"Meiste",wins:"Siege",sets:"Gewonnene Sätze",games:"Spiele",rate:"Quote",all:"Alle",players:"Spieler:innen",save:"Ergebnis eintragen",need1:"Bitte für beide Teams die gewonnenen Sätze wählen.",inst1:"App auf den",inst2:"Home-Bildschirm",copy:"Link kopieren",copied:"Link kopiert.",nocopy:"Kopieren ging nicht. Der Link lautet: ",
+ios:["Öffne diese Seite in Safari. Falls du gerade in einer anderen App bist, tippe auf „Link kopieren“ und füge den Link in Safari ein.","Tippe auf das Teilen-Symbol (Quadrat mit Pfeil nach oben). Unter iOS 26 liegt es eventuell hinter den drei Punkten neben der Adresszeile.","Scrolle nach unten und wähle „Zum Home-Bildschirm“.","Lass „Als Web-App öffnen“ eingeschaltet, falls der Schalter erscheint, und tippe auf „Hinzufügen“.","Öffne „Padel“ über das neue Symbol und gib einmal das Team-Passwort ein."],
+andr:["Öffne diese Seite in Chrome. Erscheint unten der Knopf „App installieren“, genügt ein Tipp darauf.","Sonst tippe oben rechts auf die drei Punkte.","Wähle „Zum Startbildschirm hinzufügen“ oder „App installieren“.","Bestätige mit „Installieren“ oder „Hinzufügen“.","Öffne „Padel“ über das neue Symbol und gib das Team-Passwort ein, falls du danach gefragt wirst."]},
+en:{local:"Test mode: the data stays on this device only.",lt:"Sign In",lp:"This list is for the team only. Please enter the team password.",lgo:"Sign In",pw:"Team password",lbad:"That password is not right.",lmany:"Too many attempts. Please wait a moment.",lerr:"Could not sign in. Please check your connection.",queued:"No connection. The entry will be sent once you are back online.",install:"Install App",exp:"Back Up Data",imp:"Restore Backup",out:"Sign Out",impok:"Backup restored.",impbad:"This file is not a padel backup.",nogames:"No results yet. Pick four names on the court above and get going.",more:"Show All Games",add:"Add",nonames:"Nobody added yet. Enter the first name.",clear:"Clear Spot",close:"Close",
+upd:"Save Change",cancel:"Cancel",choose:"Pick a Player",left:"Left",right:"Right",name:"Name",del:"Delete",sure:"Really delete?",edit:"Change",ren:"Rename",hide:"Hide",show:"Show",ok:"Save",empty:"Everyone you add will appear here.",
+need4:"Please fill all four spots first.",saved:"Result saved.",dup:"This name already exists.",ro:"Saving was refused. Please sign out and in again.",err:"Could not save. Please try again.",full:"The daily quota is used up. Please try again tomorrow.",load:"Loading data …",slow:"The data cannot be reached right now.",nodb:"Please sign in first.",gone:"Deleted",ever:"All-Time List",most:"Most",wins:"Wins",sets:"Won Sets",games:"Games",rate:"Rate",all:"All",players:"Players",save:"Enter Result",need1:"Please pick the won sets for both teams.",inst1:"Add the App to Your",inst2:"Home Screen",copy:"Copy Link",copied:"Link copied.",nocopy:"Could not copy. The link is: ",
+ios:["Open this page in Safari. If you are in another app right now, tap “Copy Link” and paste the link into Safari.","Tap the share icon (a square with an arrow pointing up). On iOS 26 it may sit behind the three dots next to the address bar.","Scroll down and choose “Add to Home Screen”.","If you see “Open as Web App”, leave it on, then tap “Add”.","Open “Padel” from the new icon and enter the team password once."],
+andr:["Open this page in Chrome. If the “Install App” button appears below, one tap on it is enough.","Otherwise tap the three dots at the top right.","Choose “Add to Home screen” or “Install app”.","Confirm with “Install” or “Add”.","Open “Padel” from the new icon and enter the team password if asked."]}};
+const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const fresh=()=>({p:["","","",""],a:null,b:null,id:"",at:0});
+let lang=(navigator.language||"").startsWith("de")?"de":"en";try{lang=localStorage.getItem("padel-lang")||lang}catch{}
+if(!L[lang])lang="de";
+let D=fresh(),P={},G=[],db=null,busy=false,queued=false,slot=0,showAll=false,ren="",note="load",loaded={p:false,g:false};
+const t=k=>L[lang][k],nm=id=>P[id]?.name??t("gone");
+const say=(k,el="msg")=>{if(el==="msg")note=k;$(el).textContent=k?t(k):""};
+const num=v=>Number.isFinite(+v)?Math.max(0,Math.min(3,Math.floor(+v))):0;
+const names=()=>Object.entries(P).sort((x,y)=>x[1].name.localeCompare(y[1].name,lang));
+const done=()=>G;
+
+async function write(fn,el="msg"){
+  if(!db){say("nodb",el);return false}
+  if(busy)return false;busy=true;court();
+  const fail=e=>say({"permission-denied":"ro","resource-exhausted":"full"}[e?.code]||"err",el);
+  try{const p=fn();p.catch(()=>{});
+    // offline, Firebase keeps the entry on the device and only confirms it later
+    const r=await Promise.race([p.then(()=>1),new Promise(r=>setTimeout(r,6000,0))]);
+    if(!r){p.catch(fail);queued=true}else queued=false;return true}
+  catch(e){fail(e);return false}
+  finally{busy=false;court()}
+}
+function court(){
+  document.querySelectorAll(".slot").forEach((b,i)=>{const id=D.p[i];b.textContent=id?nm(id):t("choose");b.classList.toggle("empty",!id);b.setAttribute("aria-label",t(i<2?"left":"right")+" "+(i%2+1)+": "+b.textContent)});
+  document.querySelectorAll("[data-k]").forEach(b=>{const k=b.dataset.k,v=+b.dataset.v,o=D[k==="a"?"b":"a"];b.setAttribute("aria-pressed",D[k]===v);b.disabled=o===v;b.setAttribute("aria-label",t(k==="a"?"left":"right")+", "+t("sets")+": "+v)});
+  $("save").textContent=t(D.id?"upd":"save");
+  $("cancel").textContent=t("cancel");$("cancel").hidden=!D.id&&!D.p.some(Boolean)&&D.a===null&&D.b===null;
+  $("save").disabled=busy;
+}
+function stats(){
+  const S={};for(const id in P)S[id]={id,sets:0,all:0,wins:0,games:0};
+  for(const g of done())[[g.a,g.sa,g.sb],[g.b,g.sb,g.sa]].forEach(([team,mine,other])=>team.forEach(id=>{const s=S[id];if(!s)return;s.games++;s.sets+=mine;s.all+=mine+other;if(mine>other)s.wins++}));
+  return Object.values(S).filter(s=>s.games||!P[s.id].hidden);
+}
+// rank and crown always follow the table's own category; sorting only reorders the rows
+const sort={tw:{by:"rank",up:true},ts:{by:"rank",up:true}};
+const CROWN='<svg class="crown" viewBox="0 0 24 20" aria-hidden="true"><path fill="currentColor" d="M2 15 0 4l6.500 4.500L12 0l5.500 8.500L24 4l-2 11zM2 17h20v3H2z"/></svg>';
+function table(el,key){
+  const r=stats(),o=sort[el];
+  for(const s of r){s.rate=key==="wins"?(s.games?s.wins/s.games:-1):(s.all?s.sets/s.all:-1);s.name=nm(s.id)}
+  const byName=(x,y)=>x.name.localeCompare(y.name,lang);
+  r.sort((x,y)=>y[key]-x[key]||y.rate-x.rate||byName(x,y));
+  r.forEach((s,i)=>{s.pos=i;s.rank=i&&s[key]===r[i-1][key]?r[i-1].rank:i+1});
+  r.sort((x,y)=>(o.up?1:-1)*(o.by==="name"?byName(x,y):o.by==="rank"?x.pos-y.pos:x[o.by]-y[o.by])||x.pos-y.pos);
+  const main=o.by==="rank"&&o.up,col=[["rank","#"],["name",t("name")],[key,t(key)],["games",t("games")],["rate",t("rate")]];
+  $(el).innerHTML=`<thead><tr>${col.map(([k,l])=>{const on=main?k===key:o.by===k,up=main?false:o.up;return `<th scope="col"${on?` aria-sort="${up?"ascending":"descending"}"`:""}><button data-sort="${el}.${k}">${on?`<i aria-hidden="true">${up?"▲":"▼"}</i>`:""}${l}</button></th>`}).join("")}</tr></thead><tbody>`+(r.length?r.map(s=>{
+    const one=s.rank===1&&s[key]>0;
+    return `<tr class="${one?"one":""}"><td>${s.rank}</td><td>${esc(s.name)}${one?CROWN:""}</td><td class="k">${s[key]}</td><td>${s.games}</td><td>${s.rate<0?"–":Math.round(s.rate*100)+" %"}</td></tr>`}).join(""):`<tr><td></td><td colspan="4" class="dim">${t("empty")}</td></tr>`)+"</tbody>";
+}
+const tables=()=>{table("tw","wins");table("ts","sets")};
+const pair=x=>x.map(i=>esc(nm(i))).join("<br>"),day=ms=>{const f=o=>new Intl.DateTimeFormat(lang==="de"?"de-DE":"en-GB",{timeZone:"Asia/Muscat",...o}).format(ms);
+  const p=Object.fromEntries(new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Muscat",day:"2-digit",month:"2-digit",year:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(ms).map(x=>[x.type,x.value]));
+  return `${f({weekday:"short"}).replace(".","")}, ${p.day}/${p.month}/${p.year}, ${p.hour}:${p.minute}`};
+function lists(){
+  const h=done();$("nohist").hidden=!!h.length;$("more").hidden=showAll||h.length<=15;
+  $("hist").innerHTML=(showAll?h:h.slice(0,15)).map(g=>`<li><span class="r ${g.sa>g.sb?"w":""}">${pair(g.a)}</span><span class="res">${g.sa}:${g.sb}</span><span class="${g.sb>g.sa?"w":""}">${pair(g.b)}</span><span class="meta"><span class="dim">${day(g.at)}</span><span><button class="quiet" data-open="${esc(g.id)}">${t("edit")}</button><button class="quiet" data-del="${esc(g.id)}">${t("del")}</button></span></span></li>`).join("");
+}
+function people(){
+  if(ren&&document.activeElement?.id==="renn")return;
+  const used=new Set(G.flatMap(g=>[...g.a,...g.b]));
+  $("people").innerHTML=names().map(([id,p])=>id===ren?`<li><form id="renf"><input type="text" id="renn" maxlength="40" value="${esc(p.name)}" aria-label="${t("name")}"><button class="go">${t("ok")}</button></form></li>`:`<li><span class="${p.hidden?"dim":""}">${esc(p.name)}</span><span class="row"><button class="quiet" data-ren="${esc(id)}">${t("ren")}</button>${used.has(id)||p.hidden?`<button class="quiet" data-hide="${esc(id)}">${t(p.hidden?"show":"hide")}</button>`:`<button class="quiet" data-rm="${esc(id)}">${t("del")}</button>`}</span></li>`).join("");
+}
+function picker(){
+  const n=names().filter(([id,p])=>!p.hidden&&(!D.p.includes(id)||D.p[slot]===id));
+  $("names").innerHTML=n.map(([id,p])=>`<li><button data-pick="${esc(id)}">${esc(p.name)}</button></li>`).join("");
+  $("nonames").hidden=names().some(([,p])=>!p.hidden);$("clear").hidden=!D.p[slot];
+  $("pt").textContent=t(slot<2?"left":"right")+": "+t("choose");
+}
+function all(){
+  document.documentElement.lang=lang;document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
+  $("lang").textContent=lang==="de"?"English":"Deutsch";
+  for(const i of["addn","pickn"]){$(i).placeholder=t("name");$(i).setAttribute("aria-label",t("name"))}
+  $("pw").placeholder=t("pw");$("pw").setAttribute("aria-label",t("pw"));court();tables();for(const k of["ios","andr"])$(k).innerHTML=t(k).map(x=>`<li>${x}</li>`).join("");lists();people();picker();
+  $("msg").textContent=note?t(note):"";
+}
+async function addPlayer(name,el){
+  name=name.trim().replace(/\s+/g," ");if(!name)return "";
+  if(!loaded.p){say(db?"load":"nodb",el);return ""}
+  if(names().some(([,p])=>p.name.toLowerCase()===name.toLowerCase())){say("dup",el);return ""}
+  const ref=db.collection("players").doc();
+  if(!await write(()=>ref.set({name,hidden:false}),el))return "";
+  P[ref.id]??={name,hidden:false};say("",el);return ref.id;
+}
+const reset=()=>{D=fresh();court()};
+const sure=(b,fn)=>{if(b.dataset.sure)return fn();b.dataset.sure=1;b.textContent=t("sure");setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent=t("del")}},4000)};
+async function store(){
+  if(D.p.some(x=>!x))return say("need4");
+  if(D.a===null||D.b===null||D.a===D.b)return say("need1");
+  const ref=D.id?db?.doc("games/"+D.id):db?.collection("games").doc();
+  const g={a:D.p.slice(0,2),b:D.p.slice(2),sa:D.a,sb:D.b,done:true,at:D.id?D.at:Date.now()};
+  if(await write(()=>ref.set(g))){reset();say(queued?"queued":"saved")}
+}
+$("lang").onclick=()=>{lang=lang==="de"?"en":"de";try{localStorage.setItem("padel-lang",lang)}catch{}ren="";all()};
+$("save").onclick=store;$("cancel").onclick=()=>{reset();say("")};
+$("more").onclick=()=>{showAll=true;lists()};
+document.querySelectorAll(".slot").forEach((b,i)=>b.onclick=()=>{slot=i;say("","pmsg");$("pickn").value="";picker();$("pick").showModal()});
+document.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{const k=b.dataset.k,v=+b.dataset.v;D[k]=D[k]===v?null:v;say("");court()});
+const choose=id=>{D.p[slot]=id;say("");court();$("pick").close()};
+$("names").onclick=e=>{const b=e.target.closest("[data-pick]");if(b)choose(b.dataset.pick)};
+$("clear").onclick=()=>choose("");$("close").onclick=()=>$("pick").close();
+$("pickf").onsubmit=async e=>{e.preventDefault();const id=await addPlayer($("pickn").value,"pmsg");if(id)choose(id)};
+$("addf").onsubmit=async e=>{e.preventDefault();if(await addPlayer($("addn").value,"amsg")){$("addn").value="";$("addn").focus()}};
+$("addf").insertAdjacentHTML("afterend",'<p id="amsg" role="status"></p>');
+document.querySelector("body").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+  if(d.open){const g=G.find(x=>x.id===d.open);if(!g)return;D={p:[...g.a,...g.b],a:g.sa,b:g.sb,id:g.id,at:g.at};say("");court();$("top").scrollIntoView()}
+  if(d.sort){const[el,k]=d.sort.split("."),o=sort[el],key=el==="tw"?"wins":"sets";if(k===key&&o.by==="rank"&&o.up)Object.assign(o,{by:key,up:true});else if(o.by===k)o.up=!o.up;else Object.assign(o,{by:k,up:k==="name"||k==="rank"});tables();document.querySelector(`[data-sort="${d.sort}"]`)?.focus()}
+  if(d.del)sure(b,async()=>{if(await write(()=>db.doc("games/"+d.del).delete())&&D.id===d.del)reset()});
+  if(d.rm)sure(b,()=>loaded.g&&write(()=>db.doc("players/"+d.rm).delete(),"amsg"));
+  if(d.hide)write(()=>db.doc("players/"+d.hide).update({hidden:!P[d.hide].hidden}),"amsg");
+  if(d.ren){ren=d.ren;people();$("renn").focus();$("renn").select()}
+});
+$("people").onsubmit=async e=>{e.preventDefault();const id=ren,n=$("renn").value.trim().replace(/\s+/g," ");
+  if(!n)return;if(names().some(([i,p])=>i!==id&&p.name.toLowerCase()===n.toLowerCase()))return say("dup","amsg");
+  if(n===P[id].name||await write(()=>db.doc("players/"+id).update({name:n}),"amsg")){say("","amsg");ren="";document.activeElement?.blur();all()}};
+const URL_=location.href.split(/[?#]/)[0];
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(URL_);$("cmsg").textContent=t("copied")}catch{$("cmsg").textContent=t("nocopy")+URL_}};
+
+// backup
+$("exp").onclick=()=>{const b=new Blob([JSON.stringify({padel:1,players:P,games:G},null,1)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="padel-sicherung.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$("imp").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;let j;
+  try{j=JSON.parse(await f.text());if(j.padel!==1||typeof j.players!=="object"||!Array.isArray(j.games))throw 0}catch{return say("impbad","bmsg")}
+  const okId=i=>/^[\w-]{1,128}$/.test(i);
+  if(await write(()=>Promise.all([
+    ...Object.entries(j.players).filter(([i,p])=>okId(i)&&p?.name).map(([i,p])=>db.doc("players/"+i).set({name:String(p.name).slice(0,40),hidden:!!p.hidden})),
+    ...j.games.filter(g=>okId(g.id)&&g.a?.length===2&&g.b?.length===2&&num(g.sa)!==num(g.sb)).map(g=>db.doc("games/"+g.id).set({a:g.a,b:g.b,sa:num(g.sa),sb:num(g.sb),done:true,at:+g.at||0}))]),"bmsg"))say(queued?"queued":"impok","bmsg")};
+// install
+const alone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+$("inst").hidden=!!alone;
+if(/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)$("dios").open=true;else if(/Android/.test(navigator.userAgent))$("dand").open=true;
+let prompt_=null;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();prompt_=e;$("install").hidden=false});
+addEventListener("appinstalled",()=>{$("install").hidden=true});
+$("install").onclick=async()=>{const p=prompt_;prompt_=null;$("install").hidden=true;await p?.prompt()};
+
+let stop=[];
+function listen(){
+  say("load");
+  const tm=setTimeout(()=>say("slow"),10000),bad=()=>{clearTimeout(tm);say("slow")};
+  const ok=(k,s)=>{if(!s.metadata.fromCache)loaded[k]=true;if(loaded.p&&loaded.g){clearTimeout(tm);if(note==="load"||note==="slow")note=""}all()};
+  stop=[()=>clearTimeout(tm),
+    db.collection("players").onSnapshot(s=>{P={};for(const d of s.docs){const v=d.data();P[d.id]={name:String(v.name??"?"),hidden:!!v.hidden}}ok("p",s)},bad),
+    db.collection("games").onSnapshot(s=>{G=s.docs.map(d=>{const v=d.data();return{id:d.id,a:Array.isArray(v.a)?v.a:[],b:Array.isArray(v.b)?v.b:[],sa:num(v.sa),sb:num(v.sb),at:+v.at||0}}).filter(g=>g.a.length===2&&g.b.length===2&&g.sa!==g.sb).sort((x,y)=>y.at-x.at);ok("g",s)},bad)];
+}
+all();
+let st=null;
+try{st=await openStore()}catch(e){console.error(e);say("slow")}
+if(st&&!st.shared){db=st.db;$("local").hidden=false;listen()}
+else if(st){
+  $("login").addEventListener("cancel",e=>e.preventDefault());
+  $("loginf").onsubmit=async e=>{e.preventDefault();say("","lmsg");
+    try{await st.login($("pw").value);$("pw").value=""}
+    catch(x){say(x?.code==="auth/too-many-requests"?"lmany":/invalid-credential|wrong-password|user-not-found|invalid-login/.test(x?.code)?"lbad":"lerr","lmsg")}};
+  $("out").onclick=()=>st.logout();
+  st.onUser(u=>{stop.forEach(f=>f());stop=[];$("out").hidden=!u;
+    if(u){db=st.db;$("login").close();listen()}
+    else{db=null;P={};G=[];loaded={p:false,g:false};D=fresh();note="";all();if(!$("login").open)$("login").showModal()}});
+}
+}
+</script></body></html>
