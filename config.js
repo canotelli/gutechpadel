@@ -1,8 +1,8 @@
-// Hier die Werte aus der Firebase-Konsole eintragen (siehe README.md, Schritt 2).
-// Solange projectId leer ist, läuft die App im Testmodus und speichert nur auf dem jeweiligen Gerät.
+// Verbindung zum Firebase-Projekt „gutechpadel“.
+// Diese Werte dürfen öffentlich sein, den Zugriff regelt firestore.rules.
 export const config = {
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  appId: ""
+  apiKey: "AIzaSyDEK7G5LOutSxmyhwzX224jxe1zoGMIRcA",
+  authDomain: "gutechpadel.firebaseapp.com",
+  projectId: "gutechpadel",
+  appId: "1:385825806510:web:02c6a452b002335c0af53f"
 };
