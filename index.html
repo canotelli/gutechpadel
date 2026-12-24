@@ -27,7 +27,6 @@ button:disabled{opacity:.5;cursor:default}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
 input[type=text]{min-height:44px;font-size:17px;padding:8px 12px;border:1px solid var(--dim);border-radius:4px;background:var(--bg);width:100%}
 footer{border-top:1px solid var(--line);padding-block:22px 40px}footer label{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:4px;background:var(--soft);font-weight:600;cursor:pointer}footer label:focus-within{outline:3px solid var(--acc)}footer input{position:absolute;opacity:0;width:1px;height:1px}
-input[type=password]{min-height:44px;font-size:17px;padding:8px 12px;border:1px solid var(--dim);border-radius:4px;background:var(--bg);width:100%}
 .go{background:var(--acc);color:var(--onacc)}.quiet{background:none;text-decoration:underline;text-underline-offset:3px;padding-inline:8px;font-weight:400}
 .dim{color:var(--dim)}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}[hidden]{display:none!important}
 section{padding-block:clamp(30px,4.5vw,56px)}
@@ -124,10 +123,7 @@ dialog::backdrop{background:rgb(0 0 0/.6)}dialog h2{font-size:26px}
 <details name="os" id="dand"><summary>Android</summary><ol id="andr"></ol></details>
 <button id="install" class="go" data-t="install" hidden></button> <button id="copy" data-t="copy"></button> <span id="cmsg" role="status"></span></div></section>
 
-<footer><div class="in row"><button id="exp" data-t="exp"></button><label><input type="file" id="imp" accept=".json,application/json"><span data-t="imp"></span></label><button id="out" class="quiet" data-t="out" hidden></button><span id="bmsg" role="status"></span></div></footer>
-
-<dialog id="login" aria-labelledby="lt"><h2 id="lt" data-t="lt"></h2><p class="note dim" data-t="lp"></p>
-<form class="add" id="loginf"><input type="password" id="pw" autocomplete="current-password" required><button class="go" data-t="lgo"></button></form><p id="lmsg" role="status"></p></dialog>
+<footer><div class="in row"><button id="exp" data-t="exp"></button><label><input type="file" id="imp" accept=".json,application/json"><span data-t="imp"></span></label><span id="bmsg" role="status"></span></div></footer>
 
 <dialog id="pick" aria-labelledby="pt"><h2 id="pt"></h2><ul id="names"></ul><p id="nonames" class="note dim" data-t="nonames"></p>
 <form class="add" id="pickf"><input type="text" id="pickn" maxlength="40" autocomplete="off"><button class="go" data-t="add"></button></form>
@@ -136,16 +132,16 @@ dialog::backdrop{background:rgb(0 0 0/.6)}dialog h2{font-size:26px}
 <script type="module">
 import {openStore} from "./store.js";
 {
-const L={de:{local:"Testmodus: Die Daten liegen nur auf diesem Gerät.",lt:"Anmelden",lp:"Die Liste ist nur für das Team. Bitte gib das Team-Passwort ein.",lgo:"Anmelden",pw:"Team-Passwort",lbad:"Das Passwort stimmt nicht.",lmany:"Zu viele Versuche. Bitte warte kurz.",lerr:"Anmelden ging nicht. Bitte prüfe die Verbindung.",queued:"Keine Verbindung. Der Eintrag wird übertragen, sobald du wieder online bist.",install:"App installieren",exp:"Daten sichern",imp:"Sicherung einspielen",out:"Abmelden",impok:"Sicherung eingespielt.",impbad:"Diese Datei ist keine Padel-Sicherung.",nogames:"Noch kein Ergebnis eingetragen. Oben auf dem Platz vier Namen auswählen und loslegen.",more:"Alle Spiele zeigen",add:"Anlegen",nonames:"Noch niemand angelegt. Trag den ersten Namen ein.",clear:"Platz leeren",close:"Schließen",
+const L={de:{local:"Testmodus: Die Daten liegen nur auf diesem Gerät.",queued:"Keine Verbindung. Der Eintrag wird übertragen, sobald du wieder online bist.",install:"App installieren",exp:"Daten sichern",imp:"Sicherung einspielen",impok:"Sicherung eingespielt.",impbad:"Diese Datei ist keine Padel-Sicherung.",nogames:"Noch kein Ergebnis eingetragen. Oben auf dem Platz vier Namen auswählen und loslegen.",more:"Alle Spiele zeigen",add:"Anlegen",nonames:"Noch niemand angelegt. Trag den ersten Namen ein.",clear:"Platz leeren",close:"Schließen",
 upd:"Änderung speichern",cancel:"Abbrechen",choose:"Spieler:in wählen",left:"Links",right:"Rechts",name:"Name",name1:"Name",del:"Löschen",sure:"Wirklich löschen?",edit:"Ändern",ren:"Umbenennen",hide:"Ausblenden",show:"Einblenden",ok:"Speichern",empty:"Hier erscheinen alle angelegten Namen.",
-need4:"Bitte erst alle vier Plätze besetzen.",saved:"Ergebnis gespeichert.",dup:"Diesen Namen gibt es schon.",ro:"Speichern wurde abgelehnt. Bitte ab- und wieder anmelden.",err:"Speichern ging nicht. Bitte noch einmal versuchen.",full:"Das Tageskontingent ist aufgebraucht. Bitte morgen noch einmal versuchen.",load:"Daten werden geladen …",slow:"Die Daten sind gerade nicht erreichbar.",nodb:"Bitte zuerst anmelden.",gone:"Gelöscht",ever:"Ewige Liste",most:"Meiste",wins:"Siege",sets:"Gewonnene Sätze",games:"Spiele",rate:"Quote",all:"Alle",players:"Spieler:innen",save:"Ergebnis eintragen",need1:"Bitte für beide Teams die gewonnenen Sätze wählen.",inst1:"App auf den",inst2:"Home-Bildschirm",copy:"Link kopieren",copied:"Link kopiert.",nocopy:"Kopieren ging nicht. Der Link lautet: ",
-ios:["Öffne diese Seite in Safari. Falls du gerade in einer anderen App bist, tippe auf „Link kopieren“ und füge den Link in Safari ein.","Tippe auf das Teilen-Symbol (Quadrat mit Pfeil nach oben). Unter iOS 26 liegt es eventuell hinter den drei Punkten neben der Adresszeile.","Scrolle nach unten und wähle „Zum Home-Bildschirm“.","Lass „Als Web-App öffnen“ eingeschaltet, falls der Schalter erscheint, und tippe auf „Hinzufügen“.","Öffne „Padel“ über das neue Symbol und gib einmal das Team-Passwort ein."],
-andr:["Öffne diese Seite in Chrome. Erscheint unten der Knopf „App installieren“, genügt ein Tipp darauf.","Sonst tippe oben rechts auf die drei Punkte.","Wähle „Zum Startbildschirm hinzufügen“ oder „App installieren“.","Bestätige mit „Installieren“ oder „Hinzufügen“.","Öffne „Padel“ über das neue Symbol und gib das Team-Passwort ein, falls du danach gefragt wirst."]},
-en:{local:"Test mode: the data stays on this device only.",lt:"Sign In",lp:"This list is for the team only. Please enter the team password.",lgo:"Sign In",pw:"Team password",lbad:"That password is not right.",lmany:"Too many attempts. Please wait a moment.",lerr:"Could not sign in. Please check your connection.",queued:"No connection. The entry will be sent once you are back online.",install:"Install App",exp:"Back Up Data",imp:"Restore Backup",out:"Sign Out",impok:"Backup restored.",impbad:"This file is not a padel backup.",nogames:"No results yet. Pick four names on the court above and get going.",more:"Show All Games",add:"Add",nonames:"Nobody added yet. Enter the first name.",clear:"Clear Spot",close:"Close",
+need4:"Bitte erst alle vier Plätze besetzen.",saved:"Ergebnis gespeichert.",dup:"Diesen Namen gibt es schon.",ro:"Speichern wurde abgelehnt. Bitte die Regeln in Firebase prüfen.",err:"Speichern ging nicht. Bitte noch einmal versuchen.",full:"Das Tageskontingent ist aufgebraucht. Bitte morgen noch einmal versuchen.",load:"Daten werden geladen …",slow:"Die Daten sind gerade nicht erreichbar.",nodb:"Die Daten sind gerade nicht erreichbar.",gone:"Gelöscht",ever:"Ewige Liste",most:"Meiste",wins:"Siege",sets:"Gewonnene Sätze",games:"Spiele",rate:"Quote",all:"Alle",players:"Spieler:innen",save:"Ergebnis eintragen",need1:"Bitte für beide Teams die gewonnenen Sätze wählen.",inst1:"App auf den",inst2:"Home-Bildschirm",copy:"Link kopieren",copied:"Link kopiert.",nocopy:"Kopieren ging nicht. Der Link lautet: ",
+ios:["Öffne diese Seite in Safari. Falls du gerade in einer anderen App bist, tippe auf „Link kopieren“ und füge den Link in Safari ein.","Tippe auf das Teilen-Symbol (Quadrat mit Pfeil nach oben). Unter iOS 26 liegt es eventuell hinter den drei Punkten neben der Adresszeile.","Scrolle nach unten und wähle „Zum Home-Bildschirm“.","Lass „Als Web-App öffnen“ eingeschaltet, falls der Schalter erscheint, und tippe auf „Hinzufügen“.","Öffne „Padel“ über das neue Symbol."],
+andr:["Öffne diese Seite in Chrome. Erscheint unten der Knopf „App installieren“, genügt ein Tipp darauf.","Sonst tippe oben rechts auf die drei Punkte.","Wähle „Zum Startbildschirm hinzufügen“ oder „App installieren“.","Bestätige mit „Installieren“ oder „Hinzufügen“.","Öffne „Padel“ über das neue Symbol."]},
+en:{local:"Test mode: the data stays on this device only.",queued:"No connection. The entry will be sent once you are back online.",install:"Install App",exp:"Back Up Data",imp:"Restore Backup",impok:"Backup restored.",impbad:"This file is not a padel backup.",nogames:"No results yet. Pick four names on the court above and get going.",more:"Show All Games",add:"Add",nonames:"Nobody added yet. Enter the first name.",clear:"Clear Spot",close:"Close",
 upd:"Save Change",cancel:"Cancel",choose:"Pick a Player",left:"Left",right:"Right",name:"Name",del:"Delete",sure:"Really delete?",edit:"Change",ren:"Rename",hide:"Hide",show:"Show",ok:"Save",empty:"Everyone you add will appear here.",
-need4:"Please fill all four spots first.",saved:"Result saved.",dup:"This name already exists.",ro:"Saving was refused. Please sign out and in again.",err:"Could not save. Please try again.",full:"The daily quota is used up. Please try again tomorrow.",load:"Loading data …",slow:"The data cannot be reached right now.",nodb:"Please sign in first.",gone:"Deleted",ever:"All-Time List",most:"Most",wins:"Wins",sets:"Won Sets",games:"Games",rate:"Rate",all:"All",players:"Players",save:"Enter Result",need1:"Please pick the won sets for both teams.",inst1:"Add the App to Your",inst2:"Home Screen",copy:"Copy Link",copied:"Link copied.",nocopy:"Could not copy. The link is: ",
-ios:["Open this page in Safari. If you are in another app right now, tap “Copy Link” and paste the link into Safari.","Tap the share icon (a square with an arrow pointing up). On iOS 26 it may sit behind the three dots next to the address bar.","Scroll down and choose “Add to Home Screen”.","If you see “Open as Web App”, leave it on, then tap “Add”.","Open “Padel” from the new icon and enter the team password once."],
-andr:["Open this page in Chrome. If the “Install App” button appears below, one tap on it is enough.","Otherwise tap the three dots at the top right.","Choose “Add to Home screen” or “Install app”.","Confirm with “Install” or “Add”.","Open “Padel” from the new icon and enter the team password if asked."]}};
+need4:"Please fill all four spots first.",saved:"Result saved.",dup:"This name already exists.",ro:"Saving was refused. Please check the rules in Firebase.",err:"Could not save. Please try again.",full:"The daily quota is used up. Please try again tomorrow.",load:"Loading data …",slow:"The data cannot be reached right now.",nodb:"The data cannot be reached right now.",gone:"Deleted",ever:"All-Time List",most:"Most",wins:"Wins",sets:"Won Sets",games:"Games",rate:"Rate",all:"All",players:"Players",save:"Enter Result",need1:"Please pick the won sets for both teams.",inst1:"Add the App to Your",inst2:"Home Screen",copy:"Copy Link",copied:"Link copied.",nocopy:"Could not copy. The link is: ",
+ios:["Open this page in Safari. If you are in another app right now, tap “Copy Link” and paste the link into Safari.","Tap the share icon (a square with an arrow pointing up). On iOS 26 it may sit behind the three dots next to the address bar.","Scroll down and choose “Add to Home Screen”.","If you see “Open as Web App”, leave it on, then tap “Add”.","Open “Padel” from the new icon."],
+andr:["Open this page in Chrome. If the “Install App” button appears below, one tap on it is enough.","Otherwise tap the three dots at the top right.","Choose “Add to Home screen” or “Install app”.","Confirm with “Install” or “Add”.","Open “Padel” from the new icon."]}};
 const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const fresh=()=>({p:["","","",""],a:null,b:null,id:"",at:0});
 let lang=(navigator.language||"").startsWith("de")?"de":"en";try{lang=localStorage.getItem("padel-lang")||lang}catch{}
@@ -218,7 +214,7 @@ function all(){
   document.documentElement.lang=lang;document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
   $("lang").textContent=lang==="de"?"English":"Deutsch";
   for(const i of["addn","pickn"]){$(i).placeholder=t("name");$(i).setAttribute("aria-label",t("name"))}
-  $("pw").placeholder=t("pw");$("pw").setAttribute("aria-label",t("pw"));court();tables();for(const k of["ios","andr"])$(k).innerHTML=t(k).map(x=>`<li>${x}</li>`).join("");lists();people();picker();
+  court();tables();for(const k of["ios","andr"])$(k).innerHTML=t(k).map(x=>`<li>${x}</li>`).join("");lists();people();picker();
   $("msg").textContent=note?t(note):"";
 }
 async function addPlayer(name,el){
@@ -293,16 +289,6 @@ function listen(){
 all();
 let st=null;
 try{st=await openStore()}catch(e){console.error(e);say("slow")}
-if(st&&!st.shared){db=st.db;$("local").hidden=false;listen()}
-else if(st){
-  $("login").addEventListener("cancel",e=>e.preventDefault());
-  $("loginf").onsubmit=async e=>{e.preventDefault();say("","lmsg");
-    try{await st.login($("pw").value);$("pw").value=""}
-    catch(x){say(x?.code==="auth/too-many-requests"?"lmany":/invalid-credential|wrong-password|user-not-found|invalid-login/.test(x?.code)?"lbad":"lerr","lmsg")}};
-  $("out").onclick=()=>st.logout();
-  st.onUser(u=>{stop.forEach(f=>f());stop=[];$("out").hidden=!u;
-    if(u){db=st.db;$("login").close();listen()}
-    else{db=null;P={};G=[];loaded={p:false,g:false};D=fresh();note="";all();if(!$("login").open)$("login").showModal()}});
-}
+if(st){db=st.db;$("local").hidden=st.shared;listen()}
 }
 </script></body></html>

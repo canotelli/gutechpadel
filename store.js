@@ -1,5 +1,5 @@
 // Speicher der App: Firebase, sobald config.js ausgefüllt ist, sonst nur dieses Gerät.
-import {config, teamLogin} from "./config.js";
+import {config} from "./config.js";
 
 export async function openStore() {
   return config.projectId ? firebase() : local();
@@ -7,14 +7,11 @@ export async function openStore() {
 
 async function firebase() {
   const f = await import("./lib/firebase.js");
-  const app = f.initializeApp(config), auth = f.getAuth(app);
+  const app = f.initializeApp(config);
   const fs = f.initializeFirestore(app, {localCache: f.persistentLocalCache({tabManager: f.persistentMultipleTabManager()})});
   const wrap = ref => ({id: ref.id, set: d => f.setDoc(ref, d), update: d => f.updateDoc(ref, d), delete: () => f.deleteDoc(ref)});
   return {
     shared: true,
-    onUser: cb => f.onAuthStateChanged(auth, cb),
-    login: pw => f.signInWithEmailAndPassword(auth, teamLogin, pw),
-    logout: () => f.signOut(auth),
     db: {
       doc: path => wrap(f.doc(fs, path)),
       collection: name => ({

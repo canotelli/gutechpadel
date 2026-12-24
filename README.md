@@ -16,21 +16,20 @@ Ohne Firebase startet die App im Testmodus. Dann bleiben alle Einträge nur auf 
 1. Auf console.firebase.google.com ein neues Projekt anlegen. Google Analytics wird nicht gebraucht, der kostenlose Tarif „Spark“ reicht aus.
 2. **Datenbank:** „Firestore Database“ öffnen, „Create database“ wählen, einen Standort aussuchen (zum Beispiel `europe-west3`, Frankfurt) und im „production mode“ starten. Der Standort lässt sich später nicht mehr ändern.
 3. **Regeln:** In Firestore den Reiter „Rules“ öffnen, den Inhalt von `firestore.rules` einfügen und auf „Publish“ klicken.
-4. **Anmeldung:** „Authentication“ öffnen und unter „Sign-in method“ den Anbieter „Email/Password“ einschalten.
-5. **Team-Konto:** In „Authentication“ unter „Users“ auf „Add user“ klicken. Als E-Mail `team@padel.example` eintragen und ein langes Team-Passwort vergeben. Die Adresse ist nur ein Kontoname, dorthin wird nichts verschickt.
-6. **Verbinden:** In den Projekteinstellungen unter „Your apps“ eine Web-App hinzufügen. Firebase zeigt dann einen Block `firebaseConfig`. Die Werte für `apiKey`, `authDomain`, `projectId` und `appId` in `config.js` eintragen. Das geht direkt auf GitHub: Datei öffnen, Stift-Symbol, ändern, „Commit changes“.
+4. **Verbinden:** In den „Project settings“ unter „Your apps“ eine Web-App hinzufügen. Firebase zeigt dann einen Block `firebaseConfig`. Die Werte für `apiKey`, `authDomain`, `projectId` und `appId` in `config.js` eintragen. Das geht direkt auf GitHub: Datei öffnen, Stift-Symbol, ändern, „Commit changes“.
 
-Die Werte in `config.js` dürfen öffentlich sein, denn den Zugriff regeln das Passwort und `firestore.rules`. Falls GitHub wegen des `apiKey` eine Warnung zeigt, ist das bei Firebase-Web-Apps zu erwarten. Das Team-Passwort gehört dagegen nie in das Repository.
+Die Werte in `config.js` dürfen öffentlich sein, das ist bei Firebase-Web-Apps so vorgesehen. Falls GitHub wegen des `apiKey` eine Warnung zeigt, ist das zu erwarten. Der GitHub-Link muss in Firebase nirgends eingetragen werden.
+
+**Offener Zugang:** Die App hat keine Anmeldung. Wer den Link kennt, kann alle Namen und Ergebnisse sehen, ändern und löschen.
 
 ## 3. Namen übernehmen
 
-Die App öffnen, anmelden und ganz unten „Sicherung einspielen“ wählen. Dort die Datei `padel-namen.json` auswählen. Sie liegt absichtlich nicht in diesem Paket, damit keine Namen öffentlich im Repository stehen.
+Die App öffnen und ganz unten „Sicherung einspielen“ wählen. Dort die Datei `padel-namen.json` auswählen. Sie liegt absichtlich nicht in diesem Paket, damit keine Namen öffentlich im Repository stehen.
 
 ## Betrieb
 
-- **Passwort ändern:** In Firebase unter „Authentication“ > „Users“ das Konto löschen und mit derselben Adresse und neuem Passwort wieder anlegen.
-- **Sichern:** Mit „Daten sichern“ ganz unten in der App gelegentlich eine Kopie herunterladen.
-- **App-Symbol:** Die Bilder in `icons` stammen aus dem Padel-Symbol des Logos und lassen sich durch gleich große PNG-Dateien ersetzen.
+- **Sichern:** Mit „Daten sichern“ ganz unten in der App regelmäßig eine Kopie herunterladen.
+- **App-Symbol:** Die Bilder in `icons` zeigen das vollständige Logo und lassen sich durch gleich große PNG-Dateien ersetzen.
 - **Lokal testen:** Im Ordner `python3 -m http.server` starten und `http://localhost:8000` öffnen. Ein Doppelklick auf `index.html` genügt nicht.
 
 ## Dateien

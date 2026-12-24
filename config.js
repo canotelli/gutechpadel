@@ -6,7 +6,3 @@ export const config = {
   projectId: "",
   appId: ""
 };
-
-// Gemeinsames Konto für das Team. Muss mit der Adresse in firestore.rules übereinstimmen.
-// Das Passwort gehört NICHT in diese Datei, es wird nur in Firebase angelegt.
-export const teamLogin = "team@padel.example";
